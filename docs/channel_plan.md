@@ -7,17 +7,19 @@ Companion to [scenecraft_suite_blueprint.md](scenecraft_suite_blueprint.md). "Sc
 - **Now:** run an Instagram channel of 25-40 second 3D "how it works" Reels, made by your own pipeline with free tools.
 - **Why this format:** it needs accuracy, readable labels and a consistent look. Prompt-to-video tools struggle with those, and your spec-and-blocks approach is built for them.
 - **Later:** the channel becomes the demo reel, and the pipeline becomes the product.
-- **Automation rule:** automate production, not judgement. You approve every script and every final video.
+- **The point to prove:** you don't need paid models or subscriptions. Every Reel is made with free, local tools, and each one shows its cost (Rs 0) and render time.
+- **Not automated:** you write or approve every script, watch every render, and post by hand. Slower is fine.
+- **You control quality:** pick draft, standard, high or max for each render, and see a measured time estimate before it starts.
 
 ### Assumptions (change these if wrong)
-- "Paid" means existing auto-content tools charge subscriptions, and you want to avoid that cost.
+- Auto-content tools charge subscriptions; this channel shows free tools can do better.
 - You work alone, about 10-12 hours a week.
 - English first. A second language comes only after the format works.
 
 ### Success at the end of 16 weeks
 - 30 or more Reels published
-- Under 2 hours of your time per Reel
-- Rs 0 in required software or subscriptions
+- Rs 0 in software, models or subscriptions, documented for every Reel
+- A public "how it was made" write-up with real render times
 - At least one series that clearly beats your own average
 - Five conversations with possible customers
 
@@ -32,18 +34,17 @@ Companion to [scenecraft_suite_blueprint.md](scenecraft_suite_blueprint.md). "Sc
 | 15.4 GB RAM | Small local language models only; don't run one while rendering |
 | 45 GB free disk | Delete frames after each approved video; keep specs and finals |
 | FFmpeg, Python, Node, Git, Ollama installed | Most of the toolchain is ready |
-| Blender not found on PATH | Probably needs installing |
+| Blender 4.5.10 LTS | Installed and tested; EEVEE runs on the integrated graphics |
 
-Blender's Cycles renderer probably can't use this graphics chip, so it would run on the CPU. Whether Blender's faster EEVEE renderer is usable is the first thing to test.
+**Measured on this laptop (gear test scene)**
 
-**Render budget for a 35-second Reel at 30 fps (1,050 frames)**
+| Quality | Size | Renderer | Per frame | 35 s Reel |
+|---|---|---|---|---|
+| Draft | 540x960, 15 fps | EEVEE | 1.3-1.5 s | about 13 min |
+| Standard | 1080x1920, 30 fps | EEVEE with ray tracing | 18 s | about 5 h 20 min |
+| High | 1080x1920, 30 fps | Cycles on CPU, 64 samples | 98 s | about 28 h 30 min |
 
-| Time per frame | Total render | Verdict |
-|---|---|---|
-| 1 s | 18 min | Excellent |
-| 3 s | 53 min | Good |
-| 10 s | 2 h 55 min | Overnight only |
-| 30 s | 8 h 45 min | Too slow |
+Standard is an overnight render and looks almost the same as High in still frames, so it is the default for finals. High is for short hero shots. Every estimate is re-measured on the actual scene before rendering; the first test predicted 1m 19s and took 1m 22s.
 
 ### Instagram
 - Its API can publish Reels to professional (creator or business) accounts, from a public video URL or a resumable upload.
@@ -122,7 +123,7 @@ Avoid edge-tts. It relies on an unofficial service and is a weak base for a futu
 - 0.3.3 Ask 5 people which they would stop for
 - 0.3.4 Fix the palette, font, lighting and label style
 
-> **Gate 0:** use Blender if it averages 5 seconds per frame or less at acceptable quality. Otherwise use three.js. Don't maintain both.
+> **Gate 0 (decided):** Blender. Render time is acceptable for this goal, quality is chosen per render, and the estimate is measured first. three.js is not needed.
 
 ### Phase 1: Three Reels, mostly by hand (weeks 2-4)
 **Goal:** prove the quality before automating anything.
@@ -233,28 +234,28 @@ Avoid edge-tts. It relies on an unofficial service and is a weak base for a futu
 
 > **Gate 3:** after 12-15 posts, double down on any series with at least twice your median shares or saves. If nothing stands out, change the hook and topics first, not the engine.
 
-### Phase 5: Automate the repetitive work (weeks 12-16)
-**Goal:** get to 2 hours of your time per Reel without lowering quality.
+### Phase 5: Prove the point publicly (weeks 12-16)
+**Goal:** show, with evidence, that free local tools are enough.
 
-**5.1 AI assistance**
-- 5.1.1 Generate topic ideas from comments and past winners
-- 5.1.2 Draft a script and fact list with sources to check
-- 5.1.3 Turn an approved script into a spec using existing blocks only
-- 5.1.4 Send validation errors back for up to 3 retries, then stop for you
+**5.1 Receipts on every Reel**
+- 5.1.1 Log tools, versions, render quality, render time and cost (Rs 0) for each Reel
+- 5.1.2 Add a short "Made free: Blender + Kokoro + Whisper, 5 h on a laptop" line to captions
 
-**5.2 Production queue**
-- 5.2.1 Track: idea, researched, approved, rendered, checked, scheduled, posted
-- 5.2.2 Render a batch overnight and resume after failures
-- 5.2.3 Produce a contact sheet so review takes 5 minutes
+**5.2 Side-by-side comparisons**
+- 5.2.1 Give the same brief to free tiers of popular AI video tools
+- 5.2.2 Compare accuracy, text readability and consistency, frame by frame
+- 5.2.3 Publish one honest comparison Reel, including where paid tools win
 
-**5.3 Publishing**
-- 5.3.1 Connect the official Instagram API to your own account
-- 5.3.2 Keep access tokens in the operating system's credential store, never in specs or Git
-- 5.3.3 Publish only items you have marked approved
-- 5.3.4 Prevent double posting; alert on failures
-- 5.3.5 Collect results into one table automatically
+**5.3 Behind the scenes**
+- 5.3.1 Screen-record one spec edit re-rendering a single scene
+- 5.3.2 Publish the spec file and a frame sheet for one Reel
+- 5.3.3 Optionally open-source the pipeline as proof anyone can reproduce it
 
-**Two approvals always stay human:** the script facts and the final video.
+**5.4 Free planning models**
+- 5.4.1 Test whether a local Ollama model can turn an approved script into a valid spec
+- 5.4.2 Record where it fails; you still approve every result
+
+**Posting stays manual.** No scheduled publishing, bots or automated replies.
 
 ### Phase 6: Turn attention into customers (weeks 14-20)
 **Goal:** one paid job.
