@@ -1,0 +1,10 @@
+{
+  "_comment": "Applied before synthesis, whole-word and case-insensitive. Value forms: {\"phonemes\": \"...\"} = misaki/Kokoro phonemes (US set: A=ay, I=eye, O=oh, W=ow, Y=oy, ʧ=ch, ʤ=j, ɹ=r, ˈ primary / ˌ secondary stress); {\"say\": \"...\"} = respelling read instead of the word. Word timings in words.json always use the original script word. Keys starting with _ are ignored.",
+  "involute": {"phonemes": "ˈɪnvəlˌut"},
+  "pawl": {"phonemes": "pˈɔl"},
+  "ratchet": {"phonemes": "ɹˈæʧɪt"},
+  "ratchets": {"phonemes": "ɹˈæʧɪts"},
+  "tumbler": {"phonemes": "tˈʌmblɚ"},
+  "escapement": {"phonemes": "ɪskˈApmənt"},
+  "Kokoro": {"say": "Ko ko ro"}
+}

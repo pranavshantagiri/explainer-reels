@@ -6,3 +6,4 @@ models/
 *.wav
 *.blend1
 .env
+.venv-voice/
