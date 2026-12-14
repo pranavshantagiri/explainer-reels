@@ -1,0 +1,95 @@
+{
+  "name": "paper",
+  "description": "Light blueprint paper: warm off-white with a faint grid, ink-navy and coral parts, dark text on white tags.",
+  "palette": {
+    "background": "#f3f5f8",
+    "backdrop": "#e4e9ef",
+    "primary": "#1f4e8c",
+    "secondary": "#e0603a",
+    "accent": "#f0a202",
+    "metal": "#a9b1bb",
+    "housing": "#9fb0c6",
+    "dark": "#1b2230",
+    "light": "#ffffff",
+    "marker": "#ffffff",
+    "cut": "#e0603a",
+    "grid": "#b9c8de",
+    "fade": "#e9edf2"
+  },
+  "materials": {
+    "plastic_roughness": 0.45,
+    "coat": 0.1,
+    "metal_roughness": 0.3,
+    "housing_roughness": 0.6
+  },
+  "text": {
+    "font": "seguisb.ttf",
+    "label_font": "seguisb.ttf",
+    "color": "#16233a",
+    "glow": 1.0,
+    "title_size": 0.05,
+    "text_size": 0.03,
+    "counter_size": 0.04
+  },
+  "label": {
+    "plate": "#ffffff",
+    "plate_alpha": 0.95,
+    "text": "#16233a",
+    "line": "#16233a",
+    "size": 0.03,
+    "line_width": 0.0022,
+    "corner": 0.2
+  },
+  "captions": {
+    "font": "Segoe UI Semibold",
+    "font_file": "seguisb.ttf",
+    "color": "#16233a",
+    "outline": "#ffffff",
+    "box": false,
+    "size": 0.034
+  },
+  "lighting": {
+    "key": {
+      "power": 700,
+      "color": "#ffffff",
+      "size": 6,
+      "dir": [
+        -0.5,
+        -0.7,
+        0.55
+      ]
+    },
+    "fill": {
+      "power": 380,
+      "color": "#f2f6ff",
+      "size": 8,
+      "dir": [
+        0.7,
+        -0.5,
+        0.3
+      ]
+    },
+    "rim": {
+      "power": 150,
+      "color": "#ffffff",
+      "size": 4,
+      "dir": [
+        0.3,
+        0.8,
+        0.6
+      ]
+    },
+    "world": 0.9,
+    "reference_distance": 12
+  },
+  "view": {
+    "transform": "Standard",
+    "look": "None",
+    "exposure": 0.0
+  },
+  "backdrop": {
+    "roughness": 0.95,
+    "grid": true,
+    "grid_spacing": 0.16
+  }
+}

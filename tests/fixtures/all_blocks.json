@@ -1,0 +1,39 @@
+{
+  "spec_version": "0.1",
+  "title": "Every block",
+  "style": "paper",
+  "captions": false,
+  "scenes": [
+    {
+      "id": "parts",
+      "narration": "A case with two pins, a spring, an axle, a gear and a key.",
+      "duration": 6,
+      "objects": [
+        { "id": "case", "block": "housing", "params": { "size": [1.6, 0.9, 1.1] } },
+        { "id": "pin_a", "block": "pin", "params": { "length": 0.5, "radius": 0.07 }, "place": { "inside": "case", "offset": [-0.35, 0, -0.18] } },
+        { "id": "spring", "block": "spring", "params": { "turns": 6, "radius": 0.065, "wire": 0.022, "length": 0.42 }, "place": { "on_top_of": "pin_a" } },
+        { "id": "pin_b", "block": "pin", "params": { "length": 0.6, "radius": 0.07, "ends": "point", "color": "primary" }, "place": { "right_of": "pin_a", "gap": 0.45 } },
+        { "id": "axle", "block": "shaft", "params": { "radius": 0.06, "length": 1.8, "axis": "x" }, "place": { "below": "case", "gap": 0.25 } },
+        { "id": "gear", "block": "gear", "params": { "teeth": 14, "module": 0.06, "thickness": 0.12, "bore": 0.07, "color": "secondary" }, "place": { "right_of": "case", "gap": 0.2 } },
+        { "id": "key", "block": "profile", "params": { "points": [[0,0],[1.1,0],[1.1,0.1],[1.0,0.16],[0.9,0.1],[0.8,0.18],[0.7,0.1],[0.6,0.2],[0.5,0.12],[0.5,0.25],[0,0.25]], "depth": 0.05, "color": "accent" }, "place": { "below": "axle", "gap": 0.25 } }
+      ],
+      "animation": [
+        { "id": "open", "block": "cutaway", "target": "case", "at": 0.4, "duration": 1.2 },
+        { "block": "highlight", "target": "pin_b", "at": { "word": "pins" } },
+        { "id": "squash", "block": "compress", "target": "spring", "ratio": 0.6, "at": { "after": "open" }, "duration": 0.6, "hold": 0.6 },
+        { "block": "slide", "target": "key", "by": [0.3, 0, 0], "at": { "with": "squash" }, "duration": 1.0 },
+        { "block": "rotate", "target": "gear", "rpm": 20 },
+        { "block": "explode", "targets": ["pin_a", "pin_b"], "axis": "z", "distance": 0.25, "at": 3.6, "duration": 0.8, "hold": 0.6 }
+      ],
+      "labels": [
+        { "id": "l_spring", "text": "spring", "target": "spring", "at": { "word": "spring" } },
+        { "id": "l_key", "text": "key", "target": "key", "at": { "word": "key" } }
+      ],
+      "text": [
+        { "id": "title", "block": "title", "text": "Inside a case" },
+        { "id": "count", "block": "counter", "value": { "from": 0, "to": 5 }, "format": "{:.0f}", "prefix": "step ", "position": "lower", "at": 0.5, "size": "s" }
+      ],
+      "camera": { "block": "push_in", "to": ["case"], "at": 2.0, "duration": 2.5 }
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "spec_version": "0.1",
+  "title": "1 turn in, 2 turns out",
+  "description": "The gears test scene (scenes/gears.py) re-created as a spec: a 36-tooth gear drives an 18-tooth gear.",
+  "style": "studio",
+  "scenes": [
+    {
+      "id": "meet",
+      "narration": "Two gears, locked together. The big one has thirty-six teeth. The small one has eighteen.",
+      "objects": [
+        {
+          "id": "big",
+          "block": "gear",
+          "params": {
+            "teeth": 36,
+            "color": "primary"
+          }
+        },
+        {
+          "id": "small",
+          "block": "gear",
+          "params": {
+            "teeth": 18,
+            "color": "secondary"
+          },
+          "place": {
+            "meshes_with": "big",
+            "angle": 50
+          }
+        }
+      ],
+      "animation": [
+        {
+          "id": "spin",
+          "block": "rotate",
+          "target": "big",
+          "rpm": 8
+        },
+        {
+          "block": "gear_drive",
+          "driver": "big",
+          "target": "small"
+        },
+        {
+          "block": "highlight",
+          "target": "big",
+          "at": {
+            "word": "big"
+          }
+        },
+        {
+          "block": "highlight",
+          "target": "small",
+          "at": {
+            "word": "small"
+          }
+        }
+      ],
+      "labels": [
+        {
+          "id": "big_teeth",
+          "text": "36 teeth",
+          "target": "big",
+          "at": {
+            "word": "thirty-six"
+          }
+        },
+        {
+          "id": "small_teeth",
+          "text": "18 teeth",
+          "target": "small",
+          "at": {
+            "word": "eighteen"
+          }
+        }
+      ],
+      "camera": {
+        "block": "sway",
+        "degrees": 7,
+        "pitch": 18
+      },
+      "text": [
+        {
+          "id": "question",
+          "block": "title",
+          "text": "Which one spins faster?"
+        }
+      ]
+    },
+    {
+      "id": "ratio",
+      "narration": "Turn the big gear once, and the small gear turns twice. One turn in, two turns out.",
+      "objects": [
+        {
+          "id": "big",
+          "block": "gear",
+          "params": {
+            "teeth": 36,
+            "color": "primary"
+          }
+        },
+        {
+          "id": "small",
+          "block": "gear",
+          "params": {
+            "teeth": 18,
+            "color": "secondary"
+          },
+          "place": {
+            "meshes_with": "big",
+            "angle": 50
+          }
+        }
+      ],
+      "animation": [
+        {
+          "id": "one_turn",
+          "block": "rotate",
+          "target": "big",
+          "turns": 1,
+          "at": {
+            "word": "turn"
+          },
+          "duration": 3.6
+        },
+        {
+          "block": "gear_drive",
+          "driver": "big",
+          "target": "small"
+        },
+        {
+          "block": "highlight",
+          "target": "small",
+          "at": {
+            "word": "twice"
+          }
+        }
+      ],
+      "text": [
+        {
+          "id": "title",
+          "block": "title",
+          "text": "1 turn in.\n2 turns out.",
+          "at": {
+            "word": "one"
+          }
+        },
+        {
+          "id": "big_turns",
+          "block": "counter",
+          "value": {
+            "turns": "big"
+          },
+          "suffix": " turn",
+          "color": "primary",
+          "at": {
+            "word": "turn"
+          },
+          "near": {
+            "object": "big",
+            "side": "left"
+          }
+        },
+        {
+          "id": "small_turns",
+          "block": "counter",
+          "value": {
+            "turns": "small"
+          },
+          "suffix": " turns",
+          "color": "secondary",
+          "at": {
+            "word": "turn"
+          },
+          "near": {
+            "object": "small",
+            "side": "right"
+          }
+        }
+      ],
+      "camera": {
+        "block": "sway",
+        "degrees": 7,
+        "pitch": 18
+      },
+      "transition": "fade"
+    }
+  ]
+}

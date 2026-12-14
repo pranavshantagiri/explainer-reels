@@ -1,0 +1,93 @@
+{
+  "name": "studio",
+  "description": "Dark navy studio, saturated amber and teal plastic, white glowing text (the look of scenes/gears.py).",
+  "palette": {
+    "background": "#61708a",
+    "backdrop": "#26324d",
+    "primary": "#e8590c",
+    "secondary": "#00838f",
+    "accent": "#ffd43b",
+    "metal": "#c3c9d1",
+    "housing": "#5c6b80",
+    "dark": "#151b28",
+    "light": "#f1f3f5",
+    "marker": "#ffffff",
+    "cut": "#ffd43b",
+    "fade": "#1a2030"
+  },
+  "materials": {
+    "plastic_roughness": 0.33,
+    "coat": 0.25,
+    "metal_roughness": 0.3,
+    "housing_roughness": 0.5
+  },
+  "text": {
+    "font": "segoeuib.ttf",
+    "label_font": "segoeuib.ttf",
+    "color": "#ffffff",
+    "glow": 3.2,
+    "title_size": 0.05,
+    "text_size": 0.03,
+    "counter_size": 0.04
+  },
+  "label": {
+    "plate": "#1a2338",
+    "plate_alpha": 0.92,
+    "text": "#ffffff",
+    "line": "#ffffff",
+    "size": 0.03,
+    "line_width": 0.0022,
+    "corner": 0.35
+  },
+  "captions": {
+    "font": "Segoe UI",
+    "font_file": "segoeuib.ttf",
+    "color": "#ffffff",
+    "outline": "#0b1120",
+    "box": false,
+    "size": 0.034
+  },
+  "lighting": {
+    "key": {
+      "power": 1100,
+      "color": "#fff3e0",
+      "size": 4,
+      "dir": [
+        -0.55,
+        -0.6,
+        0.6
+      ]
+    },
+    "fill": {
+      "power": 450,
+      "color": "#b4d0ff",
+      "size": 6,
+      "dir": [
+        0.75,
+        -0.45,
+        0.4
+      ]
+    },
+    "rim": {
+      "power": 420,
+      "color": "#cfe0ff",
+      "size": 3,
+      "dir": [
+        0.45,
+        0.75,
+        0.55
+      ]
+    },
+    "world": 0.6,
+    "reference_distance": 12
+  },
+  "view": {
+    "transform": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "exposure": 0.0
+  },
+  "backdrop": {
+    "roughness": 0.9,
+    "grid": false
+  }
+}

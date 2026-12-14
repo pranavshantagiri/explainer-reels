@@ -1,0 +1,24 @@
+{
+  "spec_version": "0.1",
+  "title": "How a Gear Works",
+  "style": "studio",
+  "scenes": [
+    {
+      "id": "intro",
+      "narration": "This is a gear. Watch how it turns.",
+      "duration": 6,
+      "objects": [
+        { "id": "gear", "block": "gear", "params": { "teeth": 24 } }
+      ],
+      "animation": [
+        { "id": "spin", "block": "rotate", "target": "gear", "rpm": 30 },
+        { "block": "highlight", "target": "gear", "at": { "word": "gear" } }
+      ],
+      "camera": { "block": "orbit", "degrees": 30, "pitch": 14 },
+      "text": [
+        { "id": "title", "block": "title", "text": "How a Gear Works" }
+      ],
+      "transition": "fade"
+    }
+  ]
+}
